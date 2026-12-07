@@ -35,7 +35,10 @@ app.get('/', async (req, res) => {
   } catch (e) {
     info = `<div class="note err"><b>Penyimpanan tidak dapat dihubungi.</b><br>${esc(e.name || '')}: ${esc(e.message)}</div>`;
   }
-  res.send(halaman(`<h1>Arsip Resep</h1><p class="sub">Simpan foto resep yang sudah ditebus.</p>${info}
+  let stat = '';
+  try { const o = await daftar('resep/'); const kb = o.reduce((a, x) => a + x.Size, 0) / 1024;
+    stat = `<div class="stats"><div><b>${o.length}</b><span>Total berkas</span></div><div><b>${new Set(o.map(x => x.Key.split('/')[1])).size}</b><span>No. Resep berbeda</span></div><div><b>${kb.toFixed(1)} KB</b><span>Ruang terpakai</span></div></div>`; } catch (e) {}
+  res.send(halaman(`<h1>Arsip Resep</h1><p class="sub">Simpan foto resep yang sudah ditebus.</p>${stat}${info}
     <form method="post" action="/unggah" enctype="multipart/form-data"><fieldset><legend>Resep Masuk</legend><div class="row">
       <div><label>No. Resep</label><input name="kode" placeholder="R-2026-0012" required></div>
       <div><label>Nama Pasien</label><input name="nama" required></div>
