@@ -5,6 +5,7 @@ const os = require('os');
 const { simpan, daftar, ambil, BUCKET } = require('./lib/storage');
 
 const app = express();
+require('./lib/auth')(app, { brand: 'Apotek Sehat Sentosa', warna: '#2f7d32', slogan: 'Setiap resep yang ditebus difoto dan diarsipkan supaya mudah ditelusuri.', loginBg: '', aksi: {'/unggah':'Mengunggah berkas'} });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/public'));
@@ -17,7 +18,7 @@ const SIDE = `<div class="bx"><h3>Apoteker Jaga</h3><div class="in">apt. R. Lest
 function halaman(isi) {
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Apotek Sehat Sentosa</title><link rel="stylesheet" href="/style.css"></head><body>
-  <header><b>Apotek Sehat Sentosa<small>Arsip Resep Dokter</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header>
+  <header><b>Apotek Sehat Sentosa<small>Arsip Resep Dokter</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header><section class="hero"><div class="hin"><div><h2>Resep Tercatat, Pasien Terlayani</h2><p>Setiap resep yang ditebus difoto dan diarsipkan supaya mudah ditelusuri.</p><div class="chips"><span>Buka 08.00&ndash;22.00</span><span>Apoteker jaga tersedia</span><span>Melayani BPJS</span></div></div><svg viewBox="0 0 150 150"><rect x="20" y="55" width="110" height="44" rx="22" transform="rotate(-35 75 77)"/><circle cx="110" cy="120" r="22" fill="none" stroke="#fff" stroke-width="7"/></svg></div></section>
   <div class="grid"><main>${isi}</main><aside>${SIDE}</aside></div></body></html>`;
 }
 
