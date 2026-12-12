@@ -1,5 +1,20 @@
-# Logbook Pengerjaan Tugas Besar - Kelompok 3 Paket A
+\# Logbook Pengerjaan Tugas Besar — Kelompok 3 Paket A
 
-| Tanggal | Nama Anggota | Bagian / Pekerjaan | Kendala & Solusi | Hash Commit |
+
+
+| Tanggal | Nama Anggota | Yang Dikerjakan | Kendala \& Solusi | Nomor Commit |
+
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Inisialisasi folder bukti dan template logbook | Perintah touch tidak ada di CMD Windows; diatasi dengan type nul | init |
+
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Inisialisasi folder `bukti/` dan template `LOGBOOK.md` | Perintah `touch` tidak dikenali di CMD Windows; diatasi dengan `type nul` dan file `.gitkeep` | `4894266` |
+
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Menghapus `.env` dari pelacakan Git, memperbarui `.gitignore`, serta membuat `.env.example` dengan `LISTEN\_HOST=0.0.0.0` dan `AWS\_ENDPOINT=http://rustfs:9000` | File `.env` awal telanjur ter-commit ke repository dan endpoint masih mengarah ke `localhost`; diatasi dengan `git rm --cached .env` | `a483fbe` |
+
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Memperbaiki `package.json`: mengubah entry point `server.mjs` menjadi `server.js` dan menambahkan dependensi `multer` | Aplikasi gagal dijalankan karena `server.mjs` tidak ditemukan dan `multer` belum terpasang di `dependencies` | `7ea8bcd` |
+
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Memperbaiki `server.js`: menyusun objek bucket per `TAHUN/BULAN/`, menaikkan batas unggahan ke `50 MB`, serta menambahkan validasi ekstensi/MIME file dan penanganan error HTTP 400 | Unggahan awal belum dikelompokkan per tahun/bulan, batas maksimal hanya 10 MB, dan belum ada filter tipe file di sisi server | `3a51520` |
+
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Membuat `.dockerignore` dan `Dockerfile` \*multi-stage\* dengan user non-root (`node`) serta instruksi `HEALTHCHECK` | Mencegah image berukuran besar dan menghindari eksekusi container sebagai root | `0fba030` |
+
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Membuat `docker-compose.yml` untuk layanan aplikasi, RustFS dengan \*named volume\*, serta container `init-bucket` untuk membuat bucket privat `resep-dokter` | Memastikan aplikasi menunggu status `service\_healthy` dari RustFS sebelum berjalan | `21e20d4` |
+
