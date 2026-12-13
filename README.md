@@ -1,26 +1,16 @@
-# Apotek Sehat Sentosa
+# Apotek Sehat Sentosa — Sistem Arsip Resep Digital
 
-Aplikasi apotek untuk mengarsipkan foto resep dokter ke **Cloud Object Storage** S3 (RustFS).
+Sistem pengarsipan digital foto/dokumen resep dokter berbasis kontainer (**Docker**), penyimpanan objek privat (**RustFS / S3**), dan jaringan privat terenkripsi (**Tailscale**) dengan penguncian firewall (**UFW**).
 
+- **Repository Kelompok:** `https://github.com/mitarahmah198/apotek-resep-digital`
+- **Port Aplikasi:** `8082` (hanya dapat diakses melalui antarmuka `tailscale0`)
+- **Bucket Penyimpanan:** `resep-dokter` (Privat, struktur direktori `TAHUN/BULAN/nama-file`)
 
-## Login
-Akun awal: **admin / admin123** (bisa membuka Panel Admin) dan **user / user123**.
-Data pengguna dan log aktivitas disimpan di `DATA_DIR/db.json`. Panel Admin menampilkan aktivitas secara langsung (real-time).
+---
 
-## Kebutuhan
-- Node.js 20 atau lebih baru
-- Object Storage S3 (RustFS) dengan bucket **resep-dokter**
+## 1. Runbook Instalasi dari Server Kosong (Ubuntu Server 22.04/24.04)
 
-## Konfigurasi
-Semua pengaturan ada di file `.env`.
-
-## Menjalankan tanpa Docker
-```
-npm install
-npm start
-```
-Aplikasi berjalan di port **8082**. Endpoint cek kesehatan: `/health`.
-
-## Tugas
-Repository ini **belum memiliki Dockerfile** dan **konfigurasinya belum benar**.
-Perbaiki konfigurasi, tulis Dockerfile, lalu jalankan aplikasi sebagai container.
+### A. Konfigurasi IP Statis (Netplan) & Firewall (UFW)
+1. Atur IP statis pada `/etc/netplan/00-installer-config.yaml` (contoh IP `192.168.1.150/24`), lalu terapkan:
+   ```bash
+   sudo netplan apply
