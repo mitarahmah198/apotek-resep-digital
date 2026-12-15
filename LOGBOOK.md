@@ -18,4 +18,4 @@
 
 | 2026-12-13 | Miftahul Rahmah (Anggota 2) | Membuat `docker-compose.yml` untuk layanan aplikasi, RustFS dengan \*named volume\*, serta container `init-bucket` untuk membuat bucket privat `resep-dokter` | Memastikan aplikasi menunggu status `service\_healthy` dari RustFS sebelum berjalan | `21e20d4` |
 
-| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Menyusun `README.md` berisi runbook instalasi dari server kosong, prosedur recovery, dan daftar 7 bug (sebelum → sesudah) | Blok kode markdown sempat terpotong saat disalin; diperbaiki dengan format indentasi standar | `7f38ba8` |
+| 2026-12-13 | Miftahul Rahmah (Anggota 2) | Menyusun `README.md` berisi runbook instalasi dari server kosong, prosedur recovery, dan daftar 7 bug (sebelum → sesudah) | Blok kode markdown sempat terpotong saat disalin; diperbaiki dengan format indentasi standar | `7f38ba8` || 2026-12-15 | Ahmad Firdaus (Anggota 1) | Melakukan clone repository, menyiapkan direktori `bukti/`, dan sinkronisasi logbook kelompok | Sempat terkendala izin push repository; diselesaikan dengan konfigurasi kolaborator dan token autentikasi | `init-a1` |
