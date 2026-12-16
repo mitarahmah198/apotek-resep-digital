@@ -23,3 +23,5 @@
 | 2026-12-16 | Nayla Shahir (Anggota 3) | Menyiapkan Git (nama dan email), clone repository, serta membaca struktur repo dan LOGBOOK | Tidak ada kendala; pengujian utama menunggu VM (Anggota 1) dan aplikasi berjalan (Anggota 2) | `init-a3` |
 
 | 2026-12-16 | Ahmad Firdaus (Anggota 1) | Pembuatan VM Ubuntu Server (`Server-Apotek`) mode Bridged Adapter dan konfigurasi IP Statis Netplan (`192.168.1.150/24`) beserta bukti screenshot pasca-reboot | Muncul IP DHCP sekunder (`50-cloud-init.yaml`) dan peringatan izin akses file Netplan; diatasi dengan `chmod 600` dan `netplan apply` | `e0b3b91` |
+
+| 2026-12-16 | Ahmad Firdaus (Anggota 1) | Konfigurasi Tailscale ACL (`tag:admin` & `tag:apoteker`), pemberian tag pada node VM, dan pembagian tautan akses ke tim serta asisten | Menu tag pada dashboard terbaru Tailscale berada pada opsi *Convert to tagged machine* | `feat(sec): tambah bukti konfigurasi tailscale acl` |
