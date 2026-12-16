@@ -21,3 +21,5 @@
 | 2026-12-13 | Miftahul Rahmah (Anggota 2) | Menyusun `README.md` berisi runbook instalasi dari server kosong, prosedur recovery, dan daftar 7 bug (sebelum → sesudah) | Blok kode markdown sempat terpotong saat disalin; diperbaiki dengan format indentasi standar | `7f38ba8` || 2026-12-15 | Ahmad Firdaus (Anggota 1) | Melakukan clone repository, menyiapkan direktori `bukti/`, dan sinkronisasi logbook kelompok | Sempat terkendala izin push repository; diselesaikan dengan konfigurasi kolaborator dan token autentikasi | `init-a1` |
 
 | 2026-12-16 | Nayla Shahir (Anggota 3) | Menyiapkan Git (nama dan email), clone repository, serta membaca struktur repo dan LOGBOOK | Tidak ada kendala; pengujian utama menunggu VM (Anggota 1) dan aplikasi berjalan (Anggota 2) | `init-a3` |
+
+| 2026-12-16 | Ahmad Firdaus (Anggota 1) | Pembuatan VM Ubuntu Server (`Server-Apotek`) mode Bridged Adapter dan konfigurasi IP Statis Netplan (`192.168.1.150/24`) beserta bukti screenshot pasca-reboot | Muncul IP DHCP sekunder (`50-cloud-init.yaml`) dan peringatan izin akses file Netplan; diatasi dengan `chmod 600` dan `netplan apply` | `e0b3b91` |
