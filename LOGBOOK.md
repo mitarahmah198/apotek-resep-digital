@@ -25,3 +25,7 @@
 | 2026-12-16 | Ahmad Firdaus (Anggota 1) | Pembuatan VM Ubuntu Server (`Server-Apotek`) mode Bridged Adapter dan konfigurasi IP Statis Netplan (`192.168.1.150/24`) beserta bukti screenshot pasca-reboot | Muncul IP DHCP sekunder (`50-cloud-init.yaml`) dan peringatan izin akses file Netplan; diatasi dengan `chmod 600` dan `netplan apply` | `e0b3b91` |
 
 | 2026-12-16 | Ahmad Firdaus (Anggota 1) | Konfigurasi Tailscale ACL (`tag:admin` & `tag:apoteker`), pemberian tag pada node VM, dan pembagian tautan akses ke tim serta asisten | Menu tag pada dashboard terbaru Tailscale berada pada opsi *Convert to tagged machine* | `feat(sec): tambah bukti konfigurasi tailscale acl` |
+
+| 2026-12-16 | Ahmad Firdaus (Anggota 1) | Konfigurasi firewall UFW (`default deny incoming`, izinkan port `8082` khusus antarmuka `tailscale0` dan port `22/tcp`) serta dokumentasi log sebelum dan sesudah | - | `feat(sec): tambah log firewall ufw sebelum dan sesudah` |
+
+| 2026-12-16 | Ahmad Firdaus (Anggota 1) | Instalasi Docker Engine, Docker Compose, dan Tailscale (`100.122.190.46`) pada VM Ubuntu Server serta pembuatan diagram arsitektur jaringan | Dialog interaktif `needrestart` sempat menahan proses instalasi Docker; diselesaikan dengan `DEBIAN_FRONTEND=noninteractive dpkg --configure -a` | `docs(arch): tambah diagram arsitektur jaringan` |
