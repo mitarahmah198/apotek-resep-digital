@@ -20,7 +20,7 @@
 
 | 2026-12-13 | Miftahul Rahmah (Anggota 2) | Menyusun `README.md` berisi runbook instalasi dari server kosong, prosedur recovery, dan daftar 7 bug (sebelum → sesudah) | Blok kode markdown sempat terpotong saat disalin; diperbaiki dengan format indentasi standar | `7f38ba8` || 2026-12-15 | Ahmad Firdaus (Anggota 1) | Melakukan clone repository, menyiapkan direktori `bukti/`, dan sinkronisasi logbook kelompok | Sempat terkendala izin push repository; diselesaikan dengan konfigurasi kolaborator dan token autentikasi | `init-a1` |
 
-| 2026-12-16 | Nayla Shahir (Anggota 3) | Menyiapkan Git (nama dan email), clone repository, serta membaca struktur repo dan LOGBOOK | Tidak ada kendala; pengujian utama menunggu VM (Anggota 1) dan aplikasi berjalan (Anggota 2) | `init-a3` |
+| 2026-12-16 | Nayla Shahir (Anggota 3) | Menyiapkan Git (nama dan email), clone repository, serta membaca struktur repo dan LOGBOOK | Tidak ada kendala; pengujian utama menunggu VM (Anggota 1) dan aplikasi berjalan (Anggota 2) | `ac184b9` |
 
 | 2026-12-16 | Ahmad Firdaus (Anggota 1) | Pembuatan VM Ubuntu Server (`Server-Apotek`) mode Bridged Adapter dan konfigurasi IP Statis Netplan (`192.168.1.150/24`) beserta bukti screenshot pasca-reboot | Muncul IP DHCP sekunder (`50-cloud-init.yaml`) dan peringatan izin akses file Netplan; diatasi dengan `chmod 600` dan `netplan apply` | `e0b3b91` |
 
@@ -29,3 +29,8 @@
 | 2026-12-16 | Ahmad Firdaus (Anggota 1) | Konfigurasi firewall UFW (`default deny incoming`, izinkan port `8082` khusus antarmuka `tailscale0` dan port `22/tcp`) serta dokumentasi log sebelum dan sesudah | - | `feat(sec): tambah log firewall ufw sebelum dan sesudah` |
 
 | 2026-12-16 | Ahmad Firdaus (Anggota 1) | Instalasi Docker Engine, Docker Compose, dan Tailscale (`100.122.190.46`) pada VM Ubuntu Server serta pembuatan diagram arsitektur jaringan | Dialog interaktif `needrestart` sempat menahan proses instalasi Docker; diselesaikan dengan `DEBIAN_FRONTEND=noninteractive dpkg --configure -a` | `docs(arch): tambah diagram arsitektur jaringan` |
+
+| 2026-12-16 | Nayla Shahir (Anggota 3) | Membuat template tabel skenario uji (15 skenario), template benchmark unggah, uji restart bertingkat, dan log backup/restore di `bukti/anggota3/`, serta menyiapkan file uji di laptop (di luar repo) | Perintah pembuatan file uji di PowerShell sempat terpotong saat ditempel; diulang per blok | `2dbdaaa`, `50ee784` |
+
+| 2026-12-17 | Nayla Shahir (Anggota 3) | Menerima akses Tailscale ke VM `Server-Apotek`, uji ping dan SSH dari laptop (berhasil), serta cek `docker ps` di VM | Belum ada container yang berjalan di VM, jadi seluruh uji menunggu deploy aplikasi oleh Anggota 2 | `-` |
+
